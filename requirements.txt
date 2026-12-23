@@ -1,6 +1,15 @@
-yfinance
-numpy
-pandas
-matplotlib
-scipy
-seaborn
+# Install with:  pip install -r requirements.txt
+# Last tested with Python 3.13, numpy 2.5, pandas 3.1, scipy 1.18, matplotlib 3.11, yfinance 1.9
+
+# Core (the same in every week of the course)
+ipykernel
+numpy>=2.0
+pandas>=2.2
+matplotlib>=3.8
+scipy>=1.11
+pytest>=8
+yfinance>=1.0
+
+# Extras for week 5
+seaborn>=0.13
+ipywidgets>=8.0

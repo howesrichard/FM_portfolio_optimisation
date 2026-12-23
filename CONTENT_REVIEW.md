@@ -1,6 +1,6 @@
 # Content review: findings
 
-Repository `FM_portfolio_optimisation`, content of `main` (commit `a4c6c86`, 26 January 2026; the checked-out branch `claude/sharp-planck-t3qsvl` has an identical tree). Reviewed 23 December 2026. Nothing has been fixed yet, so there is no status table. This file is the only change made to the repository.
+Repository `FM_portfolio_optimisation`, content of `main` (commit `a4c6c86`, 26 January 2026; the checked-out branch `claude/sharp-planck-t3qsvl` has an identical tree). Reviewed 23 December 2026. When the review was written nothing had been fixed, and this file was the only change made to the repository. The findings below are kept as written, so that the record of what was wrong survives. The status table directly below, added after the rewrite, says what was done about each.
 
 This report merges two independent reviews of the same material:
 
@@ -14,6 +14,67 @@ Files reviewed in full: `Lecture Material.ipynb` (23 cells: 11 markdown, 12 code
 Cell numbers are 0-based indices into `Lecture Material.ipynb` (0 to 22; cell 22 is empty).
 
 Finding counts: **E 13, G 13, S 5, P 10, X 11** (52 in total).
+
+## Status after the rewrite (23 December 2026)
+
+The week was rebuilt from the findings below and from the course decisions register. `Lecture Material.ipynb` was deleted (git history keeps it) and replaced by four numbered notebooks, a module `portfolio_tools.py` with tests, and a committed price snapshot in `data/`. Each notebook was executed in place from a fresh kernel, offline, so the stored outputs are real. An independent verification pass then recomputed the numbers, ran every collapsed solution and read the prose against the outputs; its findings were fixed as well. "nb" means notebook and "s" means section. Cell numbers in the findings refer to the old notebook.
+
+| ID | Status | What was done |
+|---|---|---|
+| E1 | Done | The "surface" sentences went with the old notebook. nb3 s3 states that the feasible set is a region and the efficient frontier is its upper-left edge, still a curve. |
+| E2 | Done | Charts are titled "opportunity set" or "feasible set". nb2 s3 separates the efficient part of the two-asset curve from the dominated part. The frontier is computed and drawn in nb3 s8. No function is called `plot_efficient_frontier`. |
+| E3 | Done | nb2 s5 gives the correct statements and the condition `rho < sigma_low / sigma_high` with its derivation and a table of minima; nb2 exercise 3 checks it on all 66 pairs. |
+| E4 | Done | One risk-free rate, `pt.RISK_FREE_RATE = 0.02` (the average RBA cash rate target over the sample). `portfolio_sharpe_ratio` has no default rate. nb3 exercise 2 shows what changes at 3.60% and 4.85%. |
+| E5 | Done | The pairs-only sampler is gone. Pairwise curves are drawn as curves (nb3 s3) and optima come from the optimiser (nb3 s5 and s6). |
+| E6 | Done | `np.random.default_rng(42)` is passed explicitly everywhere. The best of a random sample is labelled an approximation and shown beside the optimiser's answer (nb3 s4 and s7). |
+| E7 | Done | "Lab 11" is gone. Bonds are in the data from the start (the bond ETF, VAF), and nb3 s11 shows what the bond fund and gold do to the answer. |
+| E8 | Done | The recap of the week (end of nb4) lists only what was done. Changing correlation between shares and bonds is shown with data in nb4 s7. |
+| E9 | Done | nb3 s9: the capital allocation line first, the capital market line named with its CAPM condition, and a statement that the tangency portfolio of twelve chosen assets is not the market portfolio. |
+| E10 | Done | "Robust" is not used. nb4 opens with "foundational and widely used" and "notoriously sensitive to its inputs". |
+| E11 | Done | Every input is estimated in nb1 from the committed snapshot, which `data/README.md` documents. The risk-free rate is sourced to the RBA. |
+| E12 | Done | `requirements.txt` lists what the week imports. A fresh environment built from it alone ran the tests and all four notebooks. |
+| E13 | Done | A 101-point grid with `int(round(w * 100))` for the labels; chart titles take `rho` from the variable; no hard-coded axis limits in the static charts. |
+| G1 | Done | nb1 in full: prices to simple and log returns, annualising, arithmetic mean against mean log return and CAGR, the standard error of an average return, covariance and correlation. |
+| G2 | Done | nb3 s5 and s6 build the `scipy.optimize.minimize` call step by step for the minimum-variance and maximum-Sharpe portfolios. |
+| G3 | Done | Matrix form in nb1 s6 to s8, nb2 s7 and nb3 s1; closed forms in nb2 s4 and in the optional nb3 s13. |
+| G4 | Done | nb3 s9 computes and draws the line from the risk-free asset, with a half-cash point and a 150% point. |
+| G5 | Done | nb3 s8 traces the frontier by minimising variance for each target return; `pt.efficient_frontier` does the same in the module. |
+| G6 | Done | The constraints are stated in nb3 s1, and nb3 s10 compares three sets of bounds (long-only, a 25% cap, no bounds). |
+| G7 | Done | nb4 s1 to s6: standard errors, split samples, in-sample against out-of-sample results, sensitivity to the inputs, and simple remedies. Shrinkage and Black-Litterman are named only. |
+| G8 | Done | Two-fund separation in nb3 s9; the utility form is named in nb3 s13. |
+| G9 | Done | The assumptions of the model are listed in nb3 s2 and recalled in nb4 s8. |
+| G10 | Done | No classes. Functions only, and each new NumPy tool is explained where it is first used. |
+| G11 | Done | One sampler (Dirichlet), explained, with `alpha` as an argument. The "uniform numbers divided by their sum" shortcut is shown as what not to do (nb3 s3 and s4). |
+| G12 | Done | nb3 s7 shows how slowly the best of a random sample approaches the optimiser's answer, as a table and a chart. |
+| G13 | Done | Ten ASX shares, an Australian bond ETF and a gold ETF, in AUD, with the RBA cash rate as the risk-free rate. |
+| S1 | Done | nb1 opens with the question for the week. Formulas appear where they are first used. |
+| S2 | Done | One module of small functions. The classes and the dead code are gone. |
+| S3 | Done | Four numbered notebooks in this repository, self-contained, with exercises and collapsed solutions. |
+| S4 | Done | nb3 s3 takes the three-asset step on its own: three pairwise curves, then the region between them. |
+| S5 | Done | With E7. |
+| P1 | Done | Every notebook has objectives, a time estimate, "Before you start", a recap and a pointer to what comes next. |
+| P2 | Done | Predict prompts in every notebook and five exercises with collapsed solutions at the end of each; all 20 solutions were executed. |
+| P3 | Done | A "What happened" paragraph follows each result. |
+| P4 | Done | A loop first, then the vectorised form; no redundant calls. |
+| P5 | Done | nb3 s4 explains what the cloud shows and why it depends on the sampler; nb1 s7 gives the average correlation between the shares. |
+| P6 | Done | One notation table (nb1 s1 and the README) and one set of variable names. nb2 typesets formulas as mathematics; nb2 s1 and nb3 s1 each say how those symbols map to the code-style ones. |
+| P7 | Done | An optional correlation slider follows the static chart in nb2 s5. It is off by default because a widget cannot be stored in a saved notebook. |
+| P8 | Done | The wording rules were followed; nb3 s8 says in what sense the two ways of posing the frontier problem agree. |
+| P9 | Done | Correlations of -1 and +1 are plotted and computed in nb2 s5, with the short-selling case at +1. |
+| P10 | Done | nb2 s1, s5 and the recap state the comparison precisely: against the weighted average of the two volatilities. |
+| X1 | Not applicable | The text was deleted with the old notebook. |
+| X2 | Not applicable | As X1. |
+| X3 | Not applicable | As X1. |
+| X4 | Done | The README follows the course-wide order: where the week fits, getting started, contents with times, data, AI policy, help, glossary. |
+| X5 | Done | Numbered snake_case file names; `Lecture Material.ipynb` is deleted. |
+| X6 | Done | Double quotes throughout. |
+| X7 | Done | One level-1 heading per notebook, level-2 sections, no empty cells. |
+| X8 | Done | Stored outputs come from a fresh top-to-bottom run with Matplotlib's stock settings; execution counts start at 1. |
+| X9 | Partly | `.gitignore` and `.devcontainer/` added. `CODEOWNERS` is left for the course owner. |
+| X10 | Not applicable | The US sector example was replaced by ASX data. |
+| X11 | Not applicable | The code it describes was replaced. |
+
+Still open for the course owner: `CODEOWNERS` (X9), and the redistribution terms of the Yahoo Finance snapshot (`data/README.md`).
 
 ## How this was checked
 
