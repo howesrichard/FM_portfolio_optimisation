@@ -106,8 +106,8 @@ cash rate target over the same ten years. Sources, column descriptions and cavea
   the kernel. If the missing module is `portfolio_tools`, check that the notebook is still in the
   top folder of the repository, next to `portfolio_tools.py`.
 - **"My numbers differ from the notebook"**: did you switch on the live download
-  (`USE_LIVE_DATA = True` in notebook 1)? Live prices give different numbers. The committed
-  snapshot is the reference. Results that use random numbers can also differ slightly between
+  (`USE_LIVE_DATA = True` in notebook 1)? Live prices give different numbers, and
+  notebook 1 then skips its checks against the snapshot. The committed snapshot is the reference. Results that use random numbers can also differ slightly between
   versions of NumPy; the notebooks say "about" where that applies.
 - **`RuntimeError: Optimiser did not converge`**: the optimiser could not find a portfolio that
   meets your constraints, for example a target return that no allowed portfolio can reach. Check

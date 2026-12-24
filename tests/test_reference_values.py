@@ -96,7 +96,8 @@ def test_min_variance_long_only():
     expected_return, volatility, sharpe = pt.portfolio_stats(weights, mu, cov, rf)
     assert round(expected_return * 100, 2) == 3.11
     assert round(volatility * 100, 2) == 4.00
-    assert round(sharpe, 3) == 0.278
+    # 0.27848 sits close to a rounding boundary, so compare with a tolerance and not after rounding
+    assert abs(sharpe - 0.27848) < 0.0002
 
 
 def test_max_sharpe_long_only():

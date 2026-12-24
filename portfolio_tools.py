@@ -224,7 +224,7 @@ def sample_weights(n_assets, n_portfolios, rng, alpha=1.0):
 
     rng : a NumPy Generator from np.random.default_rng(seed), always passed in
     alpha : concentration. 1.0 is uniform over all long-only weights; below 1 pushes
-            portfolios toward a few assets; above 1 pushes them toward equal weights.
+            portfolios towards a few assets; above 1 pushes them towards equal weights.
     Returns an array of shape (n_portfolios, n_assets); every row is >= 0 and sums to 1.
     Raises ValueError if alpha is not positive.
     """
