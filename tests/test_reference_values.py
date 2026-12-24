@@ -207,3 +207,76 @@ def test_two_asset_default_grid_has_101_points():
     assert len(weights) == len(mix_returns) == len(mix_vols) == 101
     assert np.isclose(weights[25], 0.25)
     assert round(mix_vols[50] * 100, 2) == 12.04
+
+
+# ----------------------------------------------------------------------------
+# The hands-on steps and in-class exercises of Day 5
+# ----------------------------------------------------------------------------
+
+first, second = returns.loc[:"2020"], returns.loc["2021":]
+mu_first, cov_first = pt.estimate_inputs(first)
+mu_second, cov_second = pt.estimate_inputs(second)
+
+
+def labelled(weights_by_ticker):
+    weights = pd.Series(0.0, index=tickers)
+    for ticker, weight in weights_by_ticker.items():
+        weights[ticker] = weight
+    assert np.isclose(weights.sum(), 1)
+    return weights
+
+
+def test_notebook_1_range_around_cba():
+    standard_error = vols["CBA"] / np.sqrt(len(returns) / 252)
+    assert round(standard_error * 100, 2) == 6.82
+    assert round((mu["CBA"] - 2 * standard_error) * 100, 1) == -0.6
+    assert round((mu["CBA"] + 2 * standard_error) * 100, 1) == 26.7
+
+
+def test_notebook_1_exercise_2_sixty_forty():
+    weights = labelled({**{ticker: 0.06 for ticker in pt.SHARE_TICKERS}, "VAF": 0.40})
+    expected, volatility, _ = pt.portfolio_stats(weights, mu, cov, rf)
+    assert round(expected * 100, 2) == 8.60
+    assert round(volatility * 100, 2) == 9.14
+
+
+def test_notebook_2_exercises_1_and_2():
+    _, mix_return, mix_vol = pt.two_asset_portfolio(0.10, 0.06, 0.20, 0.10, 0.2, weights=[0.30])
+    assert np.allclose([mix_return[0] * 100, mix_vol[0] * 100], [7.20, 10.09], atol=0.005)
+    rho = corr.loc["WES", "WOW"]
+    weight = pt.two_asset_min_variance_weight(vols["WES"], vols["WOW"], rho)
+    _, mix_return, mix_vol = pt.two_asset_portfolio(mu["WES"], mu["WOW"], vols["WES"], vols["WOW"], rho,
+                                                    weights=[weight])
+    assert round(rho, 3) == 0.498
+    assert np.allclose([weight * 100, mix_vol[0] * 100, mix_return[0] * 100], [44.71, 17.23, 12.55], atol=0.005)
+
+
+def test_notebook_3_hands_on_steps():
+    expected, volatility, sharpe = pt.portfolio_stats(labelled({"CBA": 0.5, "GOLD": 0.5}), mu, cov, rf)
+    assert np.allclose([expected * 100, volatility * 100, sharpe], [14.36, 11.78, 1.049], atol=0.005)
+
+    in_per_cent = weights_in_per_cent(pt.min_variance_weights(cov, max_weight=0.5))
+    assert np.allclose(in_per_cent[["VAF", "GOLD", "TLS", "WOW"]], [50.00, 22.08, 6.28, 5.46], atol=0.01)
+    assert round(pt.portfolio_volatility(in_per_cent / 100, cov) * 100, 2) == 5.42
+
+    expected, volatility, sharpe = pt.portfolio_stats(pt.target_return_weights(mu, cov, 0.10), mu, cov, rf)
+    assert np.allclose([expected * 100, volatility * 100, sharpe], [10.00, 6.09, 1.314], atol=0.005)
+
+
+def test_notebook_4_hands_on_steps():
+    w_first = pt.max_sharpe_weights(mu_first, cov_first, rf)
+    w_cap_15 = pt.max_sharpe_weights(mu_first, cov_first, rf, max_weight=0.15)
+    w_equal = np.ones(12) / 12
+    results = [
+        pt.portfolio_sharpe_ratio(w_first, mu_first, cov_first, rf),
+        pt.portfolio_sharpe_ratio(w_first, mu_second, cov_second, rf),
+        pt.portfolio_sharpe_ratio(w_equal, mu_second, cov_second, rf),
+        pt.portfolio_sharpe_ratio(w_cap_15, mu_first, cov_first, rf),
+        pt.portfolio_sharpe_ratio(w_cap_15, mu_second, cov_second, rf),
+    ]
+    assert np.allclose(results, [1.648, 0.553, 0.848, 1.327, 0.694], atol=0.0006)
+
+
+def test_ai_session_bond_fund_in_2022():
+    vaf_2022 = (1 + returns["VAF"].loc["2022"]).prod() - 1
+    assert round(vaf_2022 * 100, 1) == -9.7

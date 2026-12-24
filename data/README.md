@@ -1,6 +1,6 @@
-# Data for week 5
+# Data for Day 5
 
-This folder holds the one data file the week uses. The notebooks read it through
+This folder holds the one data file the day uses. The notebooks read it through
 `portfolio_tools.load_prices()`, so they run without an internet connection and give the same
 numbers every time.
 
@@ -8,7 +8,7 @@ numbers every time.
 
 ```text
 What it is:        Daily adjusted closing prices for ten large ASX shares, one Australian bond ETF
-                   and one gold ETF. The only data file of the week.
+                   and one gold ETF. The only data file of the day.
 Source:            Yahoo Finance, through the yfinance library (version 1.9.0),
                    yf.download(..., auto_adjust=True), column "Close".
 Retrieved:         23 December 2026.
@@ -58,8 +58,8 @@ Where the names come from (checked on 24 December 2026, Sydney time):
 
 An **adjusted close** is the closing price scaled back through time so that dividends,
 distributions and share splits do not show up as jumps. A return computed from adjusted closes
-therefore includes the income paid, approximately. FM_equity_research (week 2, notebook 1) teaches
-the difference between adjusted and unadjusted prices.
+therefore includes the income paid, approximately. FM_equity_research (Day 2) teaches the difference
+between adjusted and unadjusted prices.
 
 ## Caveats
 
@@ -70,15 +70,15 @@ the difference between adjusted and unadjusted prices.
    completion and in specie distribution", 1 June 2022, on bhp.com).
    Figures that depend on them are quoted in the notebooks as "on Yahoo's adjusted prices".
 2. **The ten shares were chosen in 2026 because they are large today.** That is selection with
-   hindsight (survivorship bias, FM_momentum, week 4). Their average historical return overstates
+   hindsight (survivorship bias, FM_momentum, Day 4). Their average historical return overstates
    what an investor choosing in 2015 could have expected.
 3. **For teaching only.** Not investment advice.
-4. **Terms of use.** The data come from Yahoo Finance. Whether this snapshot may be redistributed
-   in a public repository is for the course owner to confirm.
+4. **Terms of use.** The data come from Yahoo Finance. Check the provider's terms before you copy
+   or redistribute the file.
 
 ## The risk-free rate
 
-The week uses one risk-free rate, 2.0% a year: the average of the RBA cash rate target over
+The day uses one risk-free rate, 2.0% a year: the average of the RBA cash rate target over
 January 2016 to December 2025 (1.97%, rounded). Source: Reserve Bank of Australia, statistical
 table F1.1 (Interest Rates and Yields: Money Market), monthly averages, as published 1 December
 2026. The rate is a constant in `portfolio_tools.py` (`RISK_FREE_RATE = 0.02`), not a data file.
@@ -86,8 +86,8 @@ table F1.1 (Interest Rates and Yields: Money Market), monthly averages, as publi
 ## Running from the snapshot
 
 The notebooks run from this file. The live download is optional (`USE_LIVE_DATA = True` in
-notebook 1) and gives different numbers, because Yahoo revises adjusted prices every time a
-dividend is paid. Rerunning `tools/build_data.py` overwrites the snapshot and changes the numbers
-quoted in the notebooks. All equity snapshots in the course (weeks 2, 4, 5 and 6) were retrieved
-on the same day and are refreshed together, about once a year, with every quoted number
-recomputed.
+notebook 1; its section G1 explains it) and gives different numbers, because Yahoo revises adjusted
+prices every time a dividend is paid. Rerunning `tools/build_data.py` overwrites the snapshot and
+changes the numbers quoted in the notebooks. All equity snapshots in the course (Days 2, 4, 5 and 6)
+were retrieved on the same day and are refreshed together, about once a year, with every quoted
+number recomputed.

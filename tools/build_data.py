@@ -3,7 +3,7 @@
 Running this again will NOT reproduce the committed file exactly: Yahoo revises adjusted
 prices every time a dividend is paid. The notebooks use the committed file.
 
-For maintainers. Students do not need to run this script. If you do run it, every number
+For maintainers. Participants do not need to run this script. If you do run it, every number
 quoted in the notebooks has to be recomputed (see data/README.md).
 
 Run from anywhere with:  python3 tools/build_data.py

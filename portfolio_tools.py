@@ -1,4 +1,4 @@
-"""Portfolio helper functions for FM_portfolio_optimisation (week 5).
+"""Portfolio helper functions for FM_portfolio_optimisation (Day 5).
 
 Each function is written and explained in one of the notebooks, then imported from here
 by the notebooks that follow:  import portfolio_tools as pt
@@ -202,7 +202,7 @@ def portfolio_sharpe_ratio(weights, mu, cov, risk_free_rate):
     weights : one portfolio (1-D) or many (2-D, one row each)
     mu, cov : expected returns and covariance matrix (decimals per year)
     risk_free_rate : decimal per year. There is no default: always say which rate you mean.
-    Returns a float or an array. (Week 4's sharpe_ratio is a different function: it takes
+    Returns a float or an array. (Day 4's sharpe_ratio is a different function: it takes
     a series of realised returns.)
     """
     return (portfolio_return(weights, mu) - risk_free_rate) / portfolio_volatility(weights, cov)
@@ -367,7 +367,7 @@ def efficient_frontier(mu, cov, n_points=40, min_weight=0.0, max_weight=1.0):
 
 
 # ----------------------------------------------------------------------------
-# Notebook 3, "Going further": closed forms with short sales allowed
+# Notebook 3, section G7: closed forms with short sales allowed
 # ----------------------------------------------------------------------------
 
 def closed_form_min_variance(cov):
