@@ -11,12 +11,21 @@ and the diversification that the covariance matrix promises can disappear. The d
 session in which you ask for a plan before any code, and review the result as you would a
 colleague's work.
 
+## The six days
+
+| Day | Repository | Subject |
+|---|---|---|
+| 1 | [FM_intro](https://github.com/howesrichard/FM_intro) | Python, pandas and Git: the tools for the rest of the course |
+| 2 | [FM_equity_research](https://github.com/howesrichard/FM_equity_research) | Data and valuation: prices, financial statements, a discounted cash flow model, Excel and a PDF report |
+| 3 | [FM_yield_curve](https://github.com/howesrichard/FM_yield_curve) | Classes, bank bills and bonds, and a zero curve bootstrapped from market yields |
+| 4 | [FM_momentum](https://github.com/howesrichard/FM_momentum) | Backtesting done properly, with momentum as the case study |
+| **5 (today)** | **[FM_portfolio_optimisation](https://github.com/howesrichard/FM_portfolio_optimisation)** | **Building portfolios from data, and what goes wrong** |
+| 6 | [FM_options](https://github.com/howesrichard/FM_options) | Pricing options three ways, and an introduction to machine learning |
+
 ## Before the day
 
-Day 5 of 6. Day 4 was FM_momentum and Day 6 is FM_options.
-
-- **Pre-work**: the FM_intro app, completed before Day 1 (functions, dictionaries, list
-  comprehensions).
+- **Pre-work**: the [FM_intro app](https://howesrichard.github.io/FM_intro/python_basics_app/), completed before
+  Day 1: functions, loops, lists and dictionaries, the terminal and Git.
 - **Day 1 (FM_intro)**: your own module, `try` and `except`, pandas and NumPy basics, charts.
 - **Day 2 (FM_equity_research)**: `assert` and `raise`, adjusted prices, annualised volatility.
 - **Day 3 (FM_yield_curve)**: numerical root finding with SciPy, why bond prices fall when yields
@@ -101,9 +110,10 @@ the fairest test of the day's method.
 
 **Day 5 Lab 1: does a diversifier earn its place?** (13:51, 45 minutes, in pairs). You compare three
 lists of assets (ten shares; the shares and a bond fund; the shares, the bond fund and gold), draw
-their efficient frontiers, add a cap, and check whether the correlation behind the answer stayed put.
-The labs are not in this repository. The instructor distributes the lab on the day; save it in this
-repository's top folder, beside `portfolio_tools.py`, so that its imports work.
+their efficient frontiers, add a cap, and check whether the correlation behind the answer stayed
+put. The labs are not in this repository. The instructor distributes the lab on the day; save it in
+this repository's top folder, beside `portfolio_tools.py`, so that its imports work. Git ignores it
+there, so your answers are not committed by accident.
 
 ## The AI session
 
@@ -122,8 +132,10 @@ conventions for an AI assistant.
 onward you may use them, for example GitHub Copilot or a chat assistant, on two conditions. You must
 understand your code and be able to explain any line of it when asked. And anything you submit must
 say how you used AI: which tool, for what, and how you checked the result. Never paste API keys,
-passwords or other people's personal information into an assistant. Today's AI session, at 15:40, is
-about agreeing a plan before any code is written and reviewing the work afterwards.
+passwords or other people's personal information into an assistant.
+
+Today's AI session, at 15:40, is about agreeing a plan before any code is written and reviewing the
+work afterwards.
 
 ## Getting started in a Codespace
 
@@ -151,7 +163,7 @@ The day uses one risk-free rate, 2.0% a year: the average of the Reserve Bank of
 rate target over the same ten years. Sources, column descriptions and caveats are in
 [data/README.md](data/README.md).
 
-## The module, tests and tools
+## The modules, tests and tools
 
 [portfolio_tools.py](portfolio_tools.py) is the day's module, imported with
 `import portfolio_tools as pt`. The notebooks build or explain its functions step by step, then call
@@ -195,7 +207,8 @@ Your own files, such as saved charts, can go in a folder called `output/`, which
 
 ## Glossary additions
 
-These add to the glossaries of the earlier days.
+Terms new today. They add to the glossaries of the earlier days. The basics (ticker, library, module,
+notebook, Codespace) are in the FM_intro README.
 
 ### Notation
 
@@ -236,7 +249,7 @@ the two ETFs.
 | **tangency (maximum-Sharpe) portfolio** | The risky portfolio with the highest Sharpe ratio. |
 | **capital market line** | The line from the risk-free asset through the tangency portfolio, when that portfolio is the market portfolio. |
 | **estimation error** | The difference between an input estimated from data and its true value. |
-| **in-sample / out-of-sample** | Measured on the data used to choose the portfolio / on data not used. |
+| **in-sample, out-of-sample** | In-sample: the data used to make a choice, such as a rule, its parameters or a portfolio. Out-of-sample: data that the choice never saw. |
 | **ETF** | Exchange-traded fund: a fund whose units trade on the exchange like a share. |
 | **weight cap** | An upper limit on every weight, such as 25%. |
 | **universe** | The list of assets a portfolio may be chosen from. |
@@ -264,4 +277,4 @@ The module, its public names and the data file kept their names.
 
 ## Licence
 
-See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
